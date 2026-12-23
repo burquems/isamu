@@ -72,3 +72,16 @@ function drawTower(c,W,ox,oy,VW,VH,t){const p=W.pal,a=mixc(p.dirt2,'#241c44',.4)
     path(c,null,oval(x,y,106),INK,16);path(c,null,oval(x,y,106),b,9);line(c,INK,9,x-104,y,x+104,y);line(c,b,4.5,x-104,y,x+104,y);line(c,INK,9,x,y-104,x,y+104);line(c,b,4.5,x,y-104,x,y+104)}
   for(let i=Math.floor(px/w)-1;i*w<px+VW+w;i++){const x=i*w-px;c.fillStyle=mixc(a,'#000000',.22);c.fillRect(x-17,0,34,VH);c.fillStyle='rgba(255,255,255,.07)';c.fillRect(x-17,0,7,VH);c.fillStyle='rgba(0,0,0,.16)';for(let y=-((py)%90);y<VH;y+=90)c.fillRect(x-17,y,34,3)}}
 function drawKeep(c,un,t){path(c,'#371c32',k=>{k.moveTo(-40,2);k.quadraticCurveTo(-30,26,-10,34);k.quadraticCurveTo(0,62,8,36);k.quadraticCurveTo(34,26,40,2);k.closePath()},INK,2.8);path(c,'#8e6a2c',k=>k.ellipse(0,2,42,11,0,0,TAU),INK,2.8);for(let i=0;i<5;i++){const w=26-i*3.4,y=-i*24;path(c,i%2?'#e9cfae':'#f2d9b8',rr(-w*.72,y-22,w*1.44,24,1),INK,2);path(c,un?'#ffd23f':'#5a4a6a',rr(-4,y-16,8,11,2),INK,1.4);path(c,'#7a1f33',k=>{k.moveTo(-w-6,y-18);k.quadraticCurveTo(-w*.5,y-22,-w*.45,y-28);k.lineTo(w*.45,y-28);k.quadraticCurveTo(w*.5,y-22,w+6,y-18);k.closePath()},INK,2)}line(c,INK,3,0,-122,0,-142);const f=Math.sin(t*.08)*3;path(c,'#241a3c',poly(0,-142,20,-137+f,0,-130),INK,1.6)}
+
+// ---- reasons to come back ----
+WORLDS.push({name:'Trial of Masters',tower:3,rush:1,bossName:'',bossSub:'',need:0,pal:WORLDS[0].pal,build(b){b.land(3);b.arena(24);b.ents=b.ents.filter(e=>e.k!=='shrine');b.plat(8,7,6).ring(3,6).ring(18,6)}});
+// Every guardian and boss in order, one life, a breath between fights. hp climbs so a full-strength hero has to work.
+const RUSH=[...[0,1,2,3,4,5,6,7].flatMap(i=>[{...MSPEC[i],land:i},{...BSPEC[i],name:WORLDS[i].bossName,sub:WORLDS[i].bossSub,land:i}]),{k:'emperor',w:52,h:128,name:'Emperor Kurogane',sub:'For old times\' sake',land:12}].map((s,n)=>({...s,hp:n===16?420:120+n*13}));
+// Medal times in seconds: gold, silver, bronze
+const MEDALS=[[215,300,430],[215,300,430],[215,300,430],[225,315,450],[235,330,470],[250,350,500],[260,360,520],[270,380,540],[170,250,380],[170,250,380],[180,260,390],[190,270,400],[110,160,240],[330,460,680]];
+const MED=[['Gold','#ffcf3f','#c98a1c'],['Silver','#dfe6f2','#98a4bd'],['Bronze','#e29a5c','#a55f2c']];
+const medalOf=(i,f)=>f==null?-1:MEDALS[i].findIndex(s=>f<=s*60);
+const tm=f=>{const s=f/60;return (s/60|0)+':'+(s%60).toFixed(1).padStart(4,'0')};
+function medalArt(c,x,y,m,s=1){c.save();c.translate(x,y);c.scale(s,s);path(c,'#d8432f',poly(-8,-6,-12,-22,-2,-22,0,-8),INK,1.8);path(c,'#3a61d6',poly(8,-6,12,-22,2,-22,0,-8),INK,1.8);path(c,MED[m][1],oval(0,0,11),INK,2.2);path(c,null,oval(0,0,7),MED[m][2],2);c.restore()}
+// New Game Plus: who may stand in for whom
+const PLUSG=['foot','archer','shield','bomber','ninja','hop','top','salam','yuki','mole'],PLUSA=['crow','glider'];

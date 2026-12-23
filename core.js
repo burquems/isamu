@@ -80,7 +80,7 @@ function stepPlayer(P,I,L){
   if(!P.ground){const y0=Math.floor((P.y+8)/T),y1=Math.floor((P.y+P.h-8)/T);
     for(const s of[-1,1]){const tx=Math.floor((s>0?P.x+P.w+3:P.x-3)/T);if(tile(L,tx,y0)!=='S'&&isSolid(L,tx,y0)&&isSolid(L,tx,y1))P.wall=s}}
   if(P.buf){
-    if(P.ground||P.coy){P.vy=-15;P.buf=0;P.coy=0;P.ground=false;P.ride=null;P.ev='jump';P.boost=0;P.wasG=false}
+    if(P.ground||P.coy){P.vy=-15.4;P.buf=0;P.coy=0;P.ground=false;P.ride=null;P.ev='jump';P.boost=0;P.wasG=false}
     else if(P.wall){P.vy=-13.6;P.vx=-P.wall*7;P.face=-P.wall;P.lock=11;P.buf=0;P.dj=true;P.airDash=true;P.ev='walljump';P.boost=0}
     else if(P.kit.dbl&&P.dj){P.vy=-13.8;P.dj=false;P.buf=0;P.ev='double';P.boost=0}
   }

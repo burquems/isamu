@@ -24,13 +24,17 @@ const WORLDS=[
   b.gap(4).land(5,2).on(3,'foot').land(6,3).on(3,'sign',{t:'Leap between facing walls to climb. Press jump while touching one.'});
   b.shaft(8).land(9).on(2,'shrine').on(6,'foot').coins(3,2,4);
   b.gap(5).coins(0,3,5,1).plat(2,-1,1).land(6,3).on(3,'crow',{up:4});
-  b.land(22,3).on(4,'foot').plat(3,3,3).plat(8,5,3).plat(13,7,4).on(15,'key',{up:7}).on(10,'crow',{up:8}).on(17,'archer').on(19,'sign',{t:'This door wants a key. Look up.'}).plat(6,9,3).on(7,'scroll',{up:9,id:0});
+  b.land(22,3).on(4,'foot').plat(3,2,3).plat(8,4,3).plat(13,6,4).on(15,'key',{up:6}).on(10,'crow',{up:8}).on(17,'archer').on(19,'sign',{t:'This door wants a key. Look up.'}).plat(6,8,3).on(7,'scroll',{up:8,id:0});
   b.gate('L').land(15).on(5,'foot').on(8,'foot').on(12,'chest',{g:'katana'});
   b.gate('B').land(17).on(3,'sign',{t:'Boulders like the one above need more strength than you have. Remember this place.'}).plat(4,3,3).vault(9,5,'R','heart').on(12,'archer');
   b.gap(5).plat(2,1,1,'C').land(7,-1).on(4,'foot');
   b.pit(9).plat(2,1,1,'C').plat(6,2,1,'C').land(8).on(2,'foot').on(6,'crow',{up:3});
   b.gap(4).coins(0,3,4,1).land(17).on(4,'hop').on(9,'hop').on(14,'archer').plat(3,2,3).plat(7,4,3).plat(11,6,3).on(12,'door',{up:6});
   b.pit(8).plat(3,2,2).land(8).on(4,'hop').on(6,'crow',{up:4});b.mid();
+  b.gap(4).coins(0,3,4,1).land(13).on(5,'hop').on(9,'foot').plat(3,2,3).plat(7,4,3).coins(7,5,3);
+  b.pit(9).plat(2,1,2).plat(6,2,1,'C').land(8,-2).on(5,'archer').on(3,'crow',{up:5});
+  b.gap(4).plat(2,0,1,'C').land(5,-2).on(3,'foot');b.shaft(6,4).land(11).on(4,'foot').on(8,'archer').coins(3,2,4);
+  b.gap(5).coins(0,3,5,1).land(7,5).on(4,'hop').land(9,3).on(3,'crow',{up:4}).on(6,'foot');
   b.gap(4).land(4,-2).gap(4).coins(0,3,4,1).land(6,2).on(3,'foot');
   b.arena();b.room({type:'waves',waves:[['foot','hop','foot'],['hop','archer','hop']]},b=>{b.floor(20).block(17,3,1,3,'X').block(17,20,1,17);b.floor(5).prize()});
  }},
@@ -42,7 +46,7 @@ const WORLDS=[
   b.gap(4).land(6,2).on(3,'archer').gap(5).plat(2,2,1).land(6,3).on(3,'foot');
   b.shaft(9,3).land(8).on(2,'shrine').on(5,'crow',{up:4});
   b.gap(6).plat(1,-2,1,'C').plat(4,-2,1,'C').land(8,5).on(5,'shield').on(2,'sign',{t:'His shield stops the blade. Bounce on him, or get behind.'});
-  b.pit(12).plat(2,1,2).plat(6,3,2).plat(10,1,1).coins(6,5,2).land(16,2).plat(3,3,3).plat(8,5,3).plat(3,7,4).on(4,'key',{up:7}).on(9,'crow',{up:9}).on(6,'foot').on(12,'foot');
+  b.pit(12).plat(2,1,2).plat(6,3,2).plat(10,1,1).coins(6,5,2).land(16,2).plat(3,2,3).plat(8,4,3).plat(3,6,4).on(4,'key',{up:6}).on(9,'crow',{up:9}).on(6,'foot').on(12,'foot');
   b.gate('L').land(6).shaft(8,3).land(14).on(4,'archer').on(7,'foot').on(11,'chest',{g:'bow'});
   b.land(12,2).on(2,'sign',{t:'That gong is too far for a sword. Loose an arrow.'}).block(8,7,3,1).block(8,6,3,3,'^').block(8,7,3,1).on(9.2,'gong',{up:4,id:'g1'});
   b.block(8,6,3,3,'.');
@@ -50,6 +54,8 @@ const WORLDS=[
   b.gap(5).coins(0,3,5,1).land(5,-1).ring(3,6).block(2,-4,1,1).gap(1).ring(2,9).land(12).plat(3,11,4).on(5,'scroll',{up:11,id:1}).on(6,'foot').on(9,'crow',{up:4});
   b.gap(4).land(15).on(4,'hop').on(9,'hop').on(12,'glider',{up:6}).plat(3,2,3).plat(7,4,3).plat(2,6,3).on(3,'door',{up:6}).coins(3,3,3);
   b.pit(9).plat(3,1,1,'C').plat(6,2,1,'C').land(8).on(3,'hop').on(5,'shield');b.mid();
+  b.gap(4).land(12).on(5,'archer').on(9,'hop').plat(3,2,3).plat(7,4,3).coins(7,5,3);
+  b.gap(4).coins(0,3,4,1).land(6,-2).on(3,'shield').on(2,'glider',{up:6});b.gap(4).land(7,2).on(4,'hop');
   b.pit(8).plat(3,2,1).plat(6,2,1,'C').land(13).plat(1,3,2).vault(4,5,'S','heart').on(8,'archer').on(11,'foot');
   b.shaft(7,3).land(7).on(4,'shield').gap(5).land(8,5).on(3,'crow',{up:3}).on(5,'foot').on(6,'gong',{up:5,id:'g2'});
   b.gate('G','g2');b.arena(24);b.room({type:'gongs',secs:12},b=>{b.floor(24).on(2,'gong',{up:11,id:'r1'}).on(8,'gong',{up:7,id:'r2'}).on(14,'gong',{up:12,id:'r3'}).on(19,'gong',{up:6,id:'r4'}).plat(4,3,3).plat(11,3,3).on(1,'sign',{t:'Strike every gong before the music ends.'}).block(22,3,1,3,'X').block(22,20,1,17);b.floor(5).prize()});
@@ -71,6 +77,8 @@ const WORLDS=[
   b.gap(11).mover(1,0,2,3,170).ring(9,3).land(6).on(3,'shrine');
   b.gap(14).ring(4,4).ring(10,5).on(7,'glider',{up:7}).land(18).on(6,'top').on(13,'top').plat(3,3,3).ring(8,7).plat(11,7,3).on(12,'door',{up:7});
   b.gap(9).mover(0,0,3,6,200).on(4,'glider',{up:8}).land(6).on(3,'top');b.mid();
+  b.gap(13).ring(3,5).ring(9,5).on(7,'glider',{up:8}).coins(4,5,5).land(12).on(5,'top').on(9,'foot');
+  b.gap(9).mover(0,0,3,6,190).on(5,'crow',{up:5}).land(7).on(4,'archer');
   b.land(16).plat(2,3,2).vault(6,5,'R','scroll',2).on(8,'bomber').on(12,'foot');
   b.gap(20).ring(3,4).ring(9,2).ring(15,5).on(8,'crow',{up:6}).on(14,'crow',{up:7}).land(6).on(3,'foot');
   b.arena(24);b.plat(8,7,6).ring(3,6).ring(18,6);b.room({type:'run'},b=>{b.pit(28).ring(5,4).ring(11,6).ring(17,4).ring(23,6).coins(4,7,3).coins(16,7,3).on(14,'crow',{up:8});b.floor(6).prize()});
@@ -89,6 +97,7 @@ const WORLDS=[
   b.gate('R').land(9).on(2,'shrine').on(5,'foot');
   b.gap(6).plat(1,1,1,'C').plat(4,1,1,'C').land(18).on(5,'mole').on(11,'mole').on(15,'top').plat(2,3,3).plat(6,6,3).plat(10,8,4).on(12,'door',{up:8});
   b.pit(12).plat(3,2,1,'C').plat(8,2,1,'C').land(9).on(4,'mole').on(6,'shield');b.mid();
+  b.gap(5).land(11).on(4,'mole').on(8,'bomber');b.pit(10).plat(3,2,1,'C').plat(7,1,1,'C').land(7).on(4,'shield');
   b.land(3).block(0,9,3,1).on(1,'scroll',{up:9,id:3}).land(4);
   b.gap(18).plat(2,1,1,'C').ring(6,4).ring(12,4).plat(15,0,1,'C').on(9,'crow',{up:6}).land(5).block(1,3,1,3,'R').on(3,'bomber');
   b.shaft(8,3).land(6).on(3,'shield').gap(5).land(6,6).on(3,'foot');b.arena(22);b.room({type:'run'},b=>{b.pit(12).plat(2,1,1,'C').plat(5,2,1,'C').plat(9,2,1,'C');b.floor(10).block(2,3,2,3,'R').block(2,20,2,17).on(6,'mole').on(8,'mole');b.pit(12).plat(2,2,1,'C').plat(6,3,1,'C').plat(10,1,1,'C');b.floor(6).prize()});
