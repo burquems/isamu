@@ -148,7 +148,7 @@ const WORLDS=[
   b.gate('G','g1').land(5);b.gate('S').land(8).on(5,'ninja').gap(20).ring(6,3).ring(13,6).plat(10,11,3).on(11,'scroll',{up:11,id:6}).on(12,'crow',{up:9}).land(7).on(4,'archer');
   b.gate('I');b.arena(22);b.room({type:'gongs',secs:14},b=>{b.floor(27).on(1,'sign',{t:'Strike every gong before the music ends.'}).on(2,'gong',{up:9,id:'r1'}).on(7,'gong',{up:14,id:'r2'}).on(13,'gong',{up:6,id:'r3'}).on(18,'gong',{up:13,id:'r4'}).on(22,'gong',{up:8,id:'r5'}).plat(4,4,3).plat(10,4,3).plat(16,4,3).block(25,3,1,3,'X').block(25,20,1,17);b.floor(5).prize()});
  }},
-{name:'Palace of Chains',boss:'emperor',gear:'wind',bossName:'Emperor Kurogane',bossSub:'Thief of the eight winds',
+{name:'Palace of Chains',boss:'tetsu',gear:'wind',bossName:'Captain Tetsu',bossSub:'Shield of the Emperor',
  pal:{sky:['#3b2a5c','#f08a6b'],far:'#7a4a7e',mid:'#552f5f',top:'#c9a24a',top2:'#8e6a2c',dirt:'#5a2f45',dirt2:'#371c32',acc:'#ffcf5a',tree:'palace'},
  build(b){
   b.land(12).on(8,'ninja').gate('B').land(8).on(4,'shield').gap(14).ring(6,4).on(9,'crow',{up:7}).land(6).on(3,'archer');
@@ -166,5 +166,5 @@ const WORLDS=[
   b.gate('W');b.arena(24);b.room({type:'waves',waves:[['ninja','yuki','salam'],['top','shield','bomber'],['ninja','yuki','ninja','hop']]},b=>{b.floor(24).block(21,3,1,3,'X').block(21,20,1,17);b.floor(5).prize()});
  }}
 ];
-function makeLevel(i){const w=WORLDS[i],b=new Builder(w.ice);w.build(b);return b.done()}
+function makeLevel(i){const w=WORLDS[i];setH(w.H||26);const b=new Builder(w.ice);w.build(b);return b.done()}
 if(typeof module!=='undefined')module.exports={WORLDS,GEAR,SCROLLS,makeLevel};

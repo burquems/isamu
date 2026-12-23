@@ -4,9 +4,9 @@ const BSPEC=[
  {k:'drum',w:64,h:100,hp:52,fly:1},{k:'forge',w:60,h:126,hp:64},{k:'fox',w:44,h:96,hp:84},{k:'emperor',w:52,h:128,hp:190}];
 function makeBoss(i,A,spec){const s=spec||BSPEC[i],b={...s,i,x:(A.x+A.w-6)*T,y:A.y*T-s.h,vx:0,vy:0,face:-1,max:s.hp,t:0,stun:0,flash:0,armor:s.armor||0,arm:null,floor:A.y*T,x0:(A.x+1)*T,x1:(A.x+A.w-1)*T,solidHit:true,ward:0,alpha:1};
   if(s.fly)b.y-=230;b.co=BAI[s.k](b);return b}
-const cx=b=>b.x+b.w/2,px=()=>G.P.x+13,low=b=>b.hp<b.max/2,clampB=b=>{b.x=Math.max(b.x0,Math.min(b.x1-b.w,b.x))};
+const cx=b=>b.x+b.w/2,px=()=>G.P.x+13,low=b=>b.ex||b.hp<b.max/2,clampB=b=>{b.x=Math.max(b.x0,Math.min(b.x1-b.w,b.x))};
 const look=b=>{b.face=px()<cx(b)?-1:1};
-function*wait(b,n,f){for(let i=0;i<n;i++){if(f)f(i);yield}}
+function*wait(b,n,f){n=Math.max(1,Math.round(n*(b.tempo||1)));for(let i=0;i<n;i++){if(f)f(i);yield}}
 function*tele(b,n){Snd.fx('tele');b.warn=n;yield*wait(b,n);b.warn=0}
 const shot=(x,y,vx,vy,o={})=>G.shots.push({x,y,vx,vy,g:0,r:9,life:260,k:'orb',dmg:2,...o});
 const aimed=(b,x,y,sp,o,off=0)=>{const a=Math.atan2(G.P.y+27-y,px()-x)+off;shot(x,y,Math.cos(a)*sp,Math.sin(a)*sp,o)};

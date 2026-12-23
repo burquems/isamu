@@ -142,24 +142,24 @@ function drawSky(c,sky,w,cx,cy,VW,VH,t){const p=w.pal,g=c.createLinearGradient(0
   const lay=(im,k,dy)=>{let x=-((cx*k+t*.05*k*4)%sky.W);if(x>0)x-=sky.W;for(;x<VW;x+=sky.W)c.drawImage(im,Math.round(x),Math.round(dy))};
   lay(sky.a,.12,-cy*.05);lay(sky.b,.3,20-cy*.12)}
 // Static ground, drawn once per 16-tile chunk
-function drawChunk(c,L,w,cx,N){const p=w.pal,r=rng(cx*131+w.name.length),X0=cx*N,sol=(x,y)=>{const q=tile(L,x,y);return q==='#'||q==='i'};
-  c.save();c.translate(-X0*T,0);
-  for(const[lx,ly,lw]of L.lands){const q=rng(lx*17+ly);for(let i=1.5;i<lw-1;i+=3+q()*4){const x=(lx+i)*T,s=.75+q()*.5;if(x>(X0-4)*T&&x<(X0+N+4)*T)tree(c,p.tree,x,ly*T+3,s,rng(lx*31+i*7|0),p)}}
-  c.globalCompositeOperation='source-atop';c.globalAlpha=.2;c.fillStyle=p.sky[1];c.fillRect(X0*T,0,N*T,H*T);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+function drawChunk(c,L,w,cx,N,Y0=0,NY=26){const Y1=Math.min(H,Y0+NY+1),p=w.pal,r=rng(cx*131+w.name.length),X0=cx*N,sol=(x,y)=>{const q=tile(L,x,y);return q==='#'||q==='i'};
+  c.save();c.translate(-X0*T,-Y0*T);
+  if(!w.tower||w.tower===2)for(const[lx,ly,lw]of L.lands){const q=rng(lx*17+ly);for(let i=1.5;i<lw-1;i+=3+q()*4){const x=(lx+i)*T,s=.75+q()*.5;if(x>(X0-4)*T&&x<(X0+N+4)*T)tree(c,p.tree,x,ly*T+3,s,rng(lx*31+i*7|0),p)}}
+  c.globalCompositeOperation='source-atop';c.globalAlpha=.2;c.fillStyle=p.sky[1];c.fillRect(X0*T,Y0*T,N*T,NY*T);c.globalAlpha=1;c.globalCompositeOperation='source-over';
   for(const[lx,ly,lw]of L.lands){const q=rng(lx*29+ly*3);for(let i=1.2+q();i<lw-1.2;i+=1.7+q()*2.6){const x=(lx+i)*T;if(x>(X0-2)*T&&x<(X0+N+2)*T)decor(c,p.tree,x,ly*T,rng(lx*13+i*11|0),p)}}
   // tapered undersides
-  for(let x=X0-1;x<=X0+N;x++)for(let y=1;y<H;y++)if(sol(x,y)&&sol(x,y-1)&&!sol(x,y+1)&&y<H-1&&tile(L,x,y+1)==='.'){const h=24+rng(x*7+y)()*44;path(c,p.dirt2,q=>{q.moveTo(x*T-3,(y+1)*T-2);q.quadraticCurveTo(x*T+8,(y+1)*T+h,x*T+26,(y+1)*T+h);q.quadraticCurveTo(x*T+44,(y+1)*T+h*.8,(x+1)*T+3,(y+1)*T-2)})}
-  for(let y=0;y<H;y++)for(let x=X0;x<X0+N;x++)if(sol(x,y)){const px=x*T,py=y*T,q=rng(x*53+y*97);c.fillStyle=p.dirt;c.fillRect(px-.5,py-.5,T+1,T+1);
+  for(let x=X0-1;x<=X0+N;x++)for(let y=Math.max(1,Y0-1);y<Y1;y++)if(w.tower!==1&&sol(x,y)&&sol(x,y-1)&&!sol(x,y+1)&&y<H-1&&tile(L,x,y+1)==='.'){const h=24+rng(x*7+y)()*44;path(c,p.dirt2,q=>{q.moveTo(x*T-3,(y+1)*T-2);q.quadraticCurveTo(x*T+8,(y+1)*T+h,x*T+26,(y+1)*T+h);q.quadraticCurveTo(x*T+44,(y+1)*T+h*.8,(x+1)*T+3,(y+1)*T-2)})}
+  for(let y=Math.max(0,Y0-1);y<Y1;y++)for(let x=X0;x<X0+N;x++)if(sol(x,y)){const px=x*T,py=y*T,q=rng(x*53+y*97);c.fillStyle=p.dirt;c.fillRect(px-.5,py-.5,T+1,T+1);
       let dep=0;while(dep<5&&sol(x,y-dep-1))dep++;c.globalAlpha=Math.min(.75,dep*.17);c.fillStyle=p.dirt2;c.fillRect(px-.5,py-.5,T+1,T+1);c.globalAlpha=1;
       c.globalAlpha=.35;path(c,q()<.5?p.dirt2:mixc(p.dirt,'#ffffff',.3),oval(px+10+q()*28,py+12+q()*26,6+q()*8,4+q()*4,q()));c.globalAlpha=1;
       if(q()<.3){const a=px+8+q()*26,b=py+10+q()*24;path(c,mixc(p.dirt2,INK,.25),k=>{k.moveTo(a,b);k.lineTo(a+9,b-4);k.lineTo(a+13,b+4);k.lineTo(a+4,b+8);k.closePath()});line(c,mixc(p.dirt,'#ffffff',.35),1.6,a+1,b,a+9,b-3)}if(!sol(x,y-1)){const g=c.createLinearGradient(0,py+10,0,py+34);g.addColorStop(0,'rgba(24,12,56,.4)');g.addColorStop(1,'rgba(24,12,56,0)');c.fillStyle=g;c.fillRect(px,py+10,T,24)}if(!sol(x-1,y)){c.fillStyle='rgba(255,255,255,.2)';c.fillRect(px,py,5,T)}if(!sol(x+1,y)){c.fillStyle='rgba(30,16,60,.22)';c.fillRect(px+T-7,py,7,T)}}
-  for(let y=0;y<H;y++)for(let x=X0-1;x<=X0+N;x++){if(!sol(x,y)||sol(x,y-1)||y===0)continue;const px=x*T,py=y*T,ice=tile(L,x,y)==='i',a=ice?'#dff2ff':p.top,b=ice?'#8fbdf0':p.top2,l=!sol(x-1,y),e=!sol(x+1,y);
+  for(let y=Math.max(0,Y0-1);y<Y1;y++)for(let x=X0-1;x<=X0+N;x++){if(!sol(x,y)||sol(x,y-1)||y===0)continue;const px=x*T,py=y*T,ice=tile(L,x,y)==='i',a=ice?'#dff2ff':p.top,b=ice?'#8fbdf0':p.top2,l=!sol(x-1,y),e=!sol(x+1,y);
       path(c,b,q=>{q.moveTo(px-(l?5:0),py+4);q.lineTo(px+T+(e?5:0),py+4);q.lineTo(px+T+(e?4:0),py+15);for(let i=3;i>=0;i--)q.quadraticCurveTo(px+i*16+8,py+15+((x*5+i*3)%4)*3+8,px+i*16-(i?0:l?4:0),py+15);q.closePath()});
       path(c,a,q=>q.roundRect(px-(l?6:1),py-3,T+(l?6:1)+(e?6:1),14,[l?8:0,e?8:0,e?6:0,l?6:0]));
       line(c,'rgba(255,255,255,.5)',2,px+(l?2:0),py-1.2,px+T-(e?2:0),py-1.2);
       if(ice)line(c,'#fff',3,px+8,py+2,px+26,py+2);else if(p.tree!=='mast'&&p.tree!=='palace')for(let i=0;i<3;i++){const gx=px+6+i*15+(x*7%6);path(c,a,poly(gx-3,py-1,gx+((x+i)%3-1)*3,py-10-(x*i%4),gx+4,py-1))}
       else line(c,b,2,px+24,py-1,px+24,py+9)}
-  for(let y=0;y<H;y++)for(let x=X0;x<X0+N;x++){const q=tile(L,x,y),px=x*T,py=y*T;
+  for(let y=Math.max(0,Y0-1);y<Y1;y++)for(let x=X0;x<X0+N;x++){const q=tile(L,x,y),px=x*T,py=y*T;
       if(q==='='){path(c,INK,rr(px-1,py-1,T+2,14,3));path(c,mixc(p.acc,'#8a4b33',.25),rr(px,py,T,8,3));line(c,'rgba(255,255,255,.5)',2,px+4,py+2.5,px+T-4,py+2.5);if(tile(L,x-1,y)!=='='||tile(L,x+1,y)!=='=')line(c,INK,3,px+24,py+13,px+24+(tile(L,x-1,y)!=='='?14:-14),py+30)}
       if(q==='^')for(let i=0;i<3;i++)path(c,'#f4f0ff',poly(px+i*16+1,py+T,px+i*16+8,py+14,px+i*16+15,py+T),INK,2)}
   c.restore()}
