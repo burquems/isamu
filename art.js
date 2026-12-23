@@ -138,7 +138,7 @@ function makeSky(w,W=1920,Ht=540){const p=w.pal,r=rng(w.name.length*77+3),mk=(e=
   c=d.getContext('2d');for(let i=0;i<13;i++)cloud(c,i*160+40,548,1.35+(i%3)*.3,i%2?'#ffffff':mixc(p.sky[1],'#ffffff',.7),mixc(p.far,'#ffffff',.45));
   return{a,b,d,W}}
 function drawSky(c,sky,w,cx,cy,VW,VH,t){const p=w.pal,g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);c.fillStyle=g;c.fillRect(0,0,VW,VH);
-  const sx=VW*.74-cx*.01,sy=118,gl=c.createRadialGradient(sx,sy,40,sx,sy,330);gl.addColorStop(0,'rgba(255,252,228,.6)');gl.addColorStop(1,'rgba(255,252,228,0)');c.fillStyle=gl;c.fillRect(0,0,VW,VH);for(const[r,a]of[[104,.14],[78,.2],[54,1]]){c.globalAlpha=a;path(c,w.ice?'#f6f3ff':mixc(p.sky[1],'#ffffff',.5),oval(sx,sy,r))}c.globalAlpha=1;if(w.ice)path(c,'#dcd6f5',oval(sx+14,sy-10,12));
+  const sx=VW*.74-cx*.01,sy=118,gl=c.createRadialGradient(sx,sy,40,sx,sy,330);gl.addColorStop(0,'rgba(255,252,228,.6)');gl.addColorStop(1,'rgba(255,252,228,0)');c.fillStyle=gl;c.fillRect(0,0,VW,VH);if(!w.nosun)for(const[r,a]of[[104,.14],[78,.2],[54,1]]){c.globalAlpha=a;path(c,w.ice?'#f6f3ff':mixc(p.sky[1],'#ffffff',.5),oval(sx,sy,r))}c.globalAlpha=1;if(w.ice&&!w.nosun)path(c,'#dcd6f5',oval(sx+14,sy-10,12));
   const lay=(im,k,dy)=>{let x=-((cx*k+t*.05*k*4)%sky.W);if(x>0)x-=sky.W;for(;x<VW;x+=sky.W)c.drawImage(im,Math.round(x),Math.round(dy))};
   lay(sky.a,.12,-cy*.05);lay(sky.b,.3,20-cy*.12)}
 // Static ground, drawn once per 16-tile chunk

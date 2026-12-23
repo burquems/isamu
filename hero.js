@@ -63,9 +63,9 @@ function isamu(c,o){const M0=c.getTransform(),t=o.t,g=o.g||{},K=x=>o.sil||x;K.si
   path(c,K(GI),p=>{p.moveTo(-10.8,1);p.bezierCurveTo(-12,-13,9,-15.5,11.4,-2);p.quadraticCurveTo(12.6,8,4,10.4);p.quadraticCurveTo(-9.5,11.5,-10.8,1)},K(INK),2.3);
   if(!o.sil){path(c,GD,p=>{p.moveTo(-10,1);p.quadraticCurveTo(-10.4,-6,-6,-9);p.quadraticCurveTo(-8,0,-3,9.8);p.quadraticCurveTo(-9,8.5,-10,1)});path(c,GL,oval(2,-8.4,4.6,1.7,.12));
     path(c,SK,p=>{p.moveTo(-3.6,-3);p.quadraticCurveTo(4,-5.6,11.4,-3);p.quadraticCurveTo(12.3,.5,11.4,3);p.quadraticCurveTo(4,4.6,-3.2,3);p.quadraticCurveTo(-4.8,0,-3.6,-3)},INK,1.4);path(c,'rgba(210,110,70,.3)',p=>{p.moveTo(-3.6,-3);p.quadraticCurveTo(4,-5.6,11.4,-3);p.lineTo(11.6,-1.6);p.quadraticCurveTo(4,-3.6,-4,-1.4)});
-    line(c,INK,6,-10.6,-4.4,-3,-6.5,4,-7,10.8,-5);line(c,RED,3.8,-10.6,-4.4,-3,-6.5,4,-7,10.8,-5);line(c,RL,1.2,-2,-7.4,4,-7.9,9,-6.7);
+    if(!o.nb){line(c,INK,6,-10.6,-4.4,-3,-6.5,4,-7,10.8,-5);line(c,RED,3.8,-10.6,-4.4,-3,-6.5,4,-7,10.8,-5);line(c,RL,1.2,-2,-7.4,4,-7.9,9,-6.7);}
     if(o.blink)for(const x of[2.2,8.4])line(c,INK,1.7,x-1.7,.5,x+1.7,.5);else for(const[x,w]of[[2.2,2.5],[8.5,2]]){path(c,'#fff',oval(x,.1,w,2.7));path(c,'#2a3a9c',oval(x+.7,.2,1.5,2.1));path(c,INK,oval(x+.8,.3,.85,1.4));path(c,'#fff',oval(x+.2,-.7,.6))}
-    path(c,RED,oval(-11.4,-4,2.7,3.2),INK,1.6);
+    if(!o.nb)path(c,RED,oval(-11.4,-4,2.7,3.2),INK,1.6);
     const an=s||o.charge>12?1.2:0;line(c,INK,1.7,.2,-3.4-an*.2,4.6,-2.7+an);line(c,INK,1.7,7,-2.7+an,10.6,-3.4-an*.2)}
   {const m=M0.inverse().multiply(c.getTransform());o.knot=[m.a*-11.4+m.c*-4+m.e,m.b*-11.4+m.d*-4+m.f]}
   c.restore();
@@ -74,7 +74,7 @@ function isamu(c,o){const M0=c.getTransform(),t=o.t,g=o.g||{},K=x=>o.sil||x;K.si
   if(g.armor)path(c,K('#d8432f'),p=>{p.moveTo(-3,-19);p.quadraticCurveTo(4,-22,9,-17);p.lineTo(8,-10);p.quadraticCurveTo(2,-12,-3,-11);p.closePath()},K(INK),1.8);
   if(front)drawArm(4,SY,off,false);
   if(o.bow){const u=(o.bowA||0)-lean;const cs=Math.cos(u),sn=Math.sin(u);c.save();c.translate(SX+cs*19,SY+sn*19);c.rotate(u);if(o.sil)line(c,o.sil,4,0,-20,0,20);else{bowArt(c);if(o.nock){line(c,INK,4,-7,0,22,0);line(c,o.full?'#ffe28a':'#fff',2,-7,0,22,0);if(o.full){c.globalAlpha=.6;path(c,'#ffe28a',oval(22,0,5+Math.sin(t*.4)*2));c.globalAlpha=1}}}c.restore();drawArm(-3,SY,[SX+cs*2-4,SY+sn*2,-1],true);drawArm(SX,SY,[SX+cs*18,SY+sn*18],false)}
-  else if(show){const h=[SX+Math.cos(a)*r,SY+Math.sin(a)*r];const[ex,ey]=ik(SX,SY,h[0],h[1],9.5,9.5,1).slice(2);c.save();c.translate(ex,ey);c.rotate(wa);heroBlade(c,o.lv,t,K);c.restore();drawArm(SX,SY,h,false)}
+  else if(show){const h=[SX+Math.cos(a)*r,SY+Math.sin(a)*r];const[ex,ey]=ik(SX,SY,h[0],h[1],9.5,9.5,1).slice(2);c.save();c.translate(ex,ey);c.rotate(wa);if(o.broom){c.rotate(.9);broom(c)}else if(!o.ns)heroBlade(c,o.lv,t,K);c.restore();drawArm(SX,SY,h,false)}
   c.restore();c.restore()}
 // Sword trail: a tapered crescent with an afterglow
 function slashTrail(c,s,lv,R){const k=s.t/9,e=1-(1-Math.min(1,k*1.7))**2,col=s.heavy?['#fff','#fff','#ffd75a','#7ff5e2'][lv]:['#fff','#dcebff','#ffe9a8','#a6fff0'][lv],a0=-1.35,a1=a0+2.75*e,tail=a0+2.75*Math.max(0,e-.75);
