@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Isamu and the Stolen Winds</title>
+<meta name="claude:search" content="A side-view ninja action adventure game set on bright storybook sky islands. Play as Isamu, free eight lands from Emperor Kurogane, and find swords, a bow, a grappling hook, power bracelets and movement skills that open new paths. It is a tough platformer with exploration, secrets, a town with a blacksmith and outfits, a skill tree, five player profiles, and a boss in every land. Plays on a phone with a thumbstick and touch buttons, or with a keyboard or gamepad.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="description" content="A ninja adventure across eight sky islands. Free the lands, find new gear and face Emperor Kurogane.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Isamu"><meta name="theme-color" content="#1b2147">
+<link href="https://fonts.googleapis.com/css2?family=Potta+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#231f3d;--navy:#24305e;--red:#d8432f;--gold:#ffcf5a;--paper:#fff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;margin:0;background:#1b2147;color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;display:grid;place-items:center}canvas#c{display:block;outline:0}
+h1,h2{font-family:"Potta One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.08;margin:0}
+button{touch-action:manipulation}button,textarea{font:700 16px/1.2 "Zen Maru Gothic",system-ui,sans-serif}
+#ui{position:fixed;inset:0;display:none;overflow:auto;touch-action:pan-y;padding:16px}#ui.on{display:grid;place-items:center;place-items:safe center center}#ui.low{place-items:end center}#ui.dim{background:rgba(22,20,58,.62)}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:22px 24px;width:min(560px,100%);box-shadow:0 7px 0 var(--ink);display:grid;gap:14px}
+.card h2{font-size:30px}.card p{margin:0}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:10px 20px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.go{background:var(--red);color:#fff}.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:4px solid #3aa0ff;outline-offset:2px}.padnav #ui :focus{outline:4px solid #3aa0ff;outline-offset:2px}.btn:disabled{opacity:.45;cursor:default}
+#title{align-self:end;justify-self:start;width:min(500px,100%);color:#fff;display:grid;gap:14px;padding:0 0 2vh 2vw}
+#title h1{font-size:clamp(34px,6vw,52px);text-shadow:0 4px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink),0 -2px 0 var(--ink)}#title p{margin:0;font-weight:700;text-shadow:0 0 6px var(--ink),0 1px 3px var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 20px}.keys div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #d9d8e6;padding:3px 0}.keys b{font-weight:900}
+.item{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center}.item small{display:block;font-size:14px}.item b{font-weight:900}
+textarea{width:100%;height:70px;border:2px solid var(--ink);border-radius:10px;padding:8px;font-size:16px;user-select:text;-webkit-user-select:text}
+.card label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}.card input{width:22px;height:22px;accent-color:var(--red)}
+h3{margin:6px 0 0;font-size:18px;font-weight:900}.card.wide{width:min(820px,100%)}.head{justify-content:space-between}.head h2{flex:1}.purse{background:var(--gold);border:2px solid var(--ink);border-radius:20px;padding:3px 14px}.btn.sel{background:var(--navy);color:#fff}.btn.gold{background:var(--gold)}
+.item .row{justify-content:flex-end;gap:6px}.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tree section{display:grid;gap:8px;align-content:start}.skill{display:grid;gap:4px;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff}.skill small{font-size:14px;line-height:1.35}.skill.got{background:#fff0c2}.skill.shut{background:#ececf4;border-color:#a5a6bd}.skill em{font-style:normal;font-weight:900;color:#8a4b00}.skill .btn{padding:6px 10px;font-size:15px}
+.meter{height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:#ececf4}.meter i{display:block;height:100%;background:var(--gold)}
+.fits{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.fit{display:grid;justify-items:center;gap:2px;border:3px solid #a5a6bd;border-radius:14px;background:#dcebf7;padding:8px 4px;cursor:pointer;color:var(--ink)}.fit canvas{width:66px;height:78px}.fit b{font-size:14px}.fit small{font-size:13px}.fit.sel{border-color:var(--red);background:#fff0c2}.fit:disabled{opacity:.5}.fit i{width:70%;height:16px;border-radius:8px;border:2px solid var(--ink)}
+.prof canvas{width:48px;height:57px;background:#dcebf7;border-radius:10px}.prof.empty b,.prof.empty small{color:#5c5e7a}#nick{width:100%;height:50px;font:700 18px "Zen Maru Gothic",system-ui,sans-serif;border:3px solid var(--ink);border-radius:12px;padding:0 14px;user-select:text;-webkit-user-select:text}
+@media(max-width:560px){.item.prof{grid-template-columns:48px 1fr}.item.prof .row{grid-column:1/-1}.tabs .btn{padding:8px 11px;font-size:15px}.tabs{gap:6px}.item.sword{grid-template-columns:48px 1fr}.item.sword .row{grid-column:1/-1}}
+#pad{position:fixed;inset:0;display:none;touch-action:none;z-index:1}#pad.on{display:block}#pad *{pointer-events:none}
+.stick,.tb{position:absolute;border-radius:50%;border:3px solid rgba(255,255,255,.75);background:rgba(36,48,94,.58)}.stick{opacity:.6}.stick.live{opacity:1}
+.knob{position:absolute;inset:26%;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.tb{place-items:center;opacity:.85}.tb canvas{width:74%;height:74%}.tb.jump{background:rgba(216,67,47,.72)}.tb.ready{border-color:var(--gold);box-shadow:0 0 0 5px rgba(255,207,90,.5)}.tb.hit{background:var(--gold);opacity:1;transform:scale(.93)}
+.turn{display:none}@media(pointer:coarse) and (orientation:portrait){.turn{display:block}}.sz[aria-pressed=true]{background:var(--navy);color:#fff}
+@media(max-height:480px){#ui{padding:8px}.card{padding:12px 16px;gap:8px;width:min(680px,100%)}.card h2{font-size:24px}.btn{min-height:44px;padding:8px 14px}#title{gap:8px;width:min(400px,52%);padding-bottom:0}#title h1{font-size:32px}#title p{font-size:14px;line-height:1.35}}
+#pauseb{position:fixed;right:10px;top:10px;display:none;min-height:44px;padding:6px 14px;font-size:14px;z-index:2}#pauseb.on{display:block}
+</style></head><body>
+<div id="stage"><canvas id="c" tabindex="0" aria-label="Isamu and the Stolen Winds, game screen"></canvas></div>
+<button class="btn" id="pauseb">Pause</button>
+<div id="pad"></div>
+<div id="ui" role="dialog" aria-live="polite"></div>
+<script src="core.js?v=202612231052"></script><script src="levels.js?v=202612231052"></script><script src="art.js?v=202612231052"></script><script src="growth.js?v=202612231052"></script><script src="hero.js?v=202612231052"></script><script src="audio.js?v=202612231052"></script><script src="bosses.js?v=202612231052"></script><script src="touch.js?v=202612231052"></script><script src="main.js?v=202612231052"></script>
+</body></html>
