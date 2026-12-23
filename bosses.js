@@ -2,7 +2,7 @@
 const BSPEC=[
  {k:'boar',w:120,h:100,hp:30},{k:'crow',w:70,h:84,hp:32,fly:1},{k:'cat',w:46,h:112,hp:44},{k:'golem',w:120,h:150,hp:46,armor:3,need:'bracelets'},
  {k:'drum',w:64,h:100,hp:52,fly:1},{k:'forge',w:60,h:126,hp:64},{k:'fox',w:44,h:96,hp:84},{k:'emperor',w:52,h:128,hp:190}];
-function makeBoss(i,A){const s=BSPEC[i],b={...s,i,x:(A.x+A.w-6)*T,y:A.y*T-s.h,vx:0,vy:0,face:-1,max:s.hp,t:0,stun:0,flash:0,armor:s.armor||0,arm:null,floor:A.y*T,x0:(A.x+1)*T,x1:(A.x+A.w-1)*T,solidHit:true,ward:0,alpha:1};
+function makeBoss(i,A,spec){const s=spec||BSPEC[i],b={...s,i,x:(A.x+A.w-6)*T,y:A.y*T-s.h,vx:0,vy:0,face:-1,max:s.hp,t:0,stun:0,flash:0,armor:s.armor||0,arm:null,floor:A.y*T,x0:(A.x+1)*T,x1:(A.x+A.w-1)*T,solidHit:true,ward:0,alpha:1};
   if(s.fly)b.y-=230;b.co=BAI[s.k](b);return b}
 const cx=b=>b.x+b.w/2,px=()=>G.P.x+13,low=b=>b.hp<b.max/2,clampB=b=>{b.x=Math.max(b.x0,Math.min(b.x1-b.w,b.x))};
 const look=b=>{b.face=px()<cx(b)?-1:1};

@@ -21,8 +21,14 @@ class Builder{
   mover(dx,dy,w,range,per,ph=0){this.movers.push({x0:(this.ax+dx)*T,y:(this.ay-dy)*T,w:w*T,range:range*T,per,ph});return this}
   vault(dx,dy,ch,item,id){const x=this.ax+dx,y=this.ay-dy;this.fill(x,y,6,1,'#');this.fill(x+1,y-4,5,1,'#');this.fill(x+5,y-4,1,4,'#');this.fill(x+1,y-3,1,3,ch);this.ents.push({k:item,x:x+3,y,id});return this}
   arena(w=22){this.land(4);this.on(1,'shrine');const x=this.x,y=this.y;this.fill(x,0,1,y-3,'#');this.land(w);this.fill(x+w-1,0,1,y,'#');this.arenaBox={x,y,w};this.ax=x+1;return this}
+  // A mid-land guardian: shrine, then a walled fight. The far gate (X) opens when it is won.
+  mid(w=21){this.land(4);this.on(1,'shrine',{mid:1});const x=this.x,y=this.y;this.fill(x,0,1,y-3,'#');this.land(w);this.fill(x+w-1,0,1,y-3,'#');this.fill(x+w-1,y-3,1,3,'X');this.midBox={x,y,w};return this}
+  // The hidden room sits past the end of the land, behind solid rock. f builds it on a floor at row 20.
+  floor(w){this.fill(this.x,this.y,w,1,this.g);this.fill(this.x,this.y+1,w,H-this.y-1,'#');this.ax=this.x;this.ay=this.y;this.x+=w;return this}
+  room(info,f){this.fill(this.x,0,24,H,'#');this.x+=24;const x=this.x;this.y=20;this.floor(5);this.on(1,'door',{back:1});f(this);this.fill(this.x,0,24,H,'#');for(let i=x;i<this.x;i++)this.fill(i,0,1,2,'#');this.roomBox={x,y:20,w:this.x-x,...info};this.x+=24;return this}
+  prize(up=0){this.on(2,'chime',{up});return this}
   done(){const w=this.cols.length,t=[];for(let y=0;y<H;y++)for(let x=0;x<w;x++)t.push(this.cols[x][y]||'.');
-    return{w,t,ents:this.ents,rings:this.rings,movers:this.movers,lands:this.lands,arena:this.arenaBox,time:0}}
+    return{w,t,ents:this.ents,rings:this.rings,movers:this.movers,lands:this.lands,arena:this.arenaBox,mid:this.midBox,room:this.roomBox,mainW:this.roomBox?this.roomBox.x-20:w,time:0}}
 }
 const tile=(L,x,y)=>x<0||x>=L.w?'#':y>=H?'.':L.t[(y<0?0:y)*L.w+x];
 const isSolid=(L,x,y,P)=>{const c=tile(L,x,y);return !!SOLID[c]||(c==='S'&&!(P&&P.dash>0))};
