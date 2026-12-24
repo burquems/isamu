@@ -98,7 +98,7 @@ const WORLDS=[
   b.gap(6).plat(1,1,1,'C').plat(4,1,1,'C').land(18).on(5,'mole').on(11,'mole').on(15,'top').plat(2,3,3).plat(6,6,3).plat(10,8,4).on(12,'door',{up:8});
   b.pit(12).plat(3,2,1,'C').plat(8,2,1,'C').land(9).on(4,'mole').on(6,'shield');b.mid();
   b.gap(5).land(11).on(4,'mole').on(8,'bomber');b.pit(10).plat(3,2,1,'C').plat(7,1,1,'C').land(7).on(4,'shield');
-  b.land(3).block(0,9,3,1).on(1,'scroll',{up:9,id:3}).land(4);
+  b.land(3).block(0,9,3,1).on(1,'scroll',{up:9,id:3}).land(6).plat(1,5,3);
   b.gap(18).plat(2,1,1,'C').ring(6,4).ring(12,4).plat(15,0,1,'C').on(9,'crow',{up:6}).land(5).block(1,3,1,3,'R').on(3,'bomber');
   b.shaft(8,3).land(6).on(3,'shield').gap(5).land(6,6).on(3,'foot');b.arena(22);b.room({type:'run'},b=>{b.pit(12).plat(2,1,1,'C').plat(5,2,1,'C').plat(9,2,1,'C');b.floor(10).block(2,3,2,3,'R').block(2,20,2,17).on(6,'mole').on(8,'mole');b.pit(12).plat(2,2,1,'C').plat(6,3,1,'C').plat(10,1,1,'C');b.floor(6).prize()});
  }},
