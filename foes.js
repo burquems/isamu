@@ -15,7 +15,7 @@ function drawEnemy2(c,e,t){const air=!e.ground;
 
 // ---- the eight guardians ----
 const MSPEC=[
- {k:'goro',name:'Two-Spear Goro',sub:'He never lets go of either',w:44,h:104,hp:30},{k:'panda',name:'Master Bo',sub:'Do not touch his bamboo',w:84,h:104,hp:40},
+ {k:'goro',name:'Two-Spear Goro',sub:'He never lets go of either',w:44,h:104,hp:30},{k:'panda',name:'Master Bo',sub:'Do not touch his bamboo',w:84,h:104,hp:54},
  {k:'crab',name:'Iron Claw',sub:'Terror of the lower docks',w:110,h:70,hp:46},{k:'daruma',name:'Big Daruma',sub:'Knock him down. He gets back up',w:92,h:92,hp:54},
  {k:'ram',name:'Thunderfleece',sub:'The cloud with horns',w:96,h:86,hp:58},{k:'sala',name:'Kiln Lizard',sub:'It sleeps in the hottest fire',w:130,h:66,hp:58},
  {k:'ronin',name:'The Frost Ronin',sub:'Strike his guard and he answers',w:42,h:104,hp:88},{k:'shade',name:'Shadow of Isamu',sub:'It learned everything you know',w:28,h:58,hp:150}];
@@ -26,10 +26,16 @@ Object.assign(BAI,{
    if(r===0){yield*walkTo(b,190,3.6,70);yield*tele(b,26);for(let k=0;k<(low(b)?3:2);k++){look(b);b.arm=0;for(let i=0;i<10;i++){b.x+=b.face*9;clampB(b);yield}slash(b,96,56);Snd.fx('heavy');yield*wait(b,20)}b.arm=null;yield*wait(b,44)}
    else if(r===1){yield*tele(b,20);for(let i=0;i<(low(b)?4:3);i++){look(b);b.arm=-1.9;yield*wait(b,9);b.arm=.1;aimed(b,cx(b)+b.face*26,b.y+36,8.6,{k:'shaft'});Snd.fx('bow');yield*wait(b,15)}b.arm=null;yield*wait(b,36)}
    else{yield*tele(b,18);yield*leap(b,px(),16);G.shake=10;Snd.fx('boom');wave(b,1);if(low(b))wave(b,-1);yield*wait(b,48)}}},
- *panda(b){let n=0;yield*wait(b,20);for(;;){const r=n++%3;look(b);
-   if(r===0){yield*tele(b,30);b.pose='roll';for(let k=0;k<(low(b)?3:2);k++){look(b);const d=b.face;while(true){b.x+=d*(low(b)?10:8);if(G.t%4===0)G.dust(cx(b),b.floor,1);if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);G.shake=10;Snd.fx('boom');break}yield}yield*wait(b,8)}b.pose='';yield*stunned(b,64)}
-   else if(r===1){yield*walkTo(b,120,3.2,80);yield*tele(b,18);for(let k=0;k<2;k++){look(b);b.arm=-2.1;yield*wait(b,12);b.arm=.8;slash(b,128,84);Snd.fx('heavy');yield*wait(b,14)}b.arm=null;yield*wait(b,38)}
-   else{yield*tele(b,20);yield*leap(b,(b.x0+b.x1)/2,17);G.shake=16;Snd.fx('boom');const m=low(b)?6:4;for(let i=0;i<m;i++)column(i?b.x0+50+Math.random()*(b.x1-b.x0-100):px(),36+i*9,{k:'bamboo',w:34});yield*wait(b,96)}}},
+ *panda(b){let n=0;const roll=function*(k){for(let q=0;q<k;q++){look(b);const d=b.face;while(true){b.x+=d*(low(b)?10:8.6);if(G.t%4===0)G.dust(cx(b),b.floor,1);if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);G.shake=10;Snd.fx('boom');break}yield}yield*wait(b,12)}},
+   // bouncing roll: high enough to run underneath
+   bounce=function*(k){for(let q=0;q<k;q++){look(b);const d=b.face;let vy=-14.5;b.air=true;while(true){b.x+=d*6.4;vy+=.8;b.y+=vy;if(b.y+b.h>=b.floor){b.y=b.floor-b.h;vy=-14.5;G.shake=8;Snd.fx('boom');G.dust(cx(b),b.floor,3)}if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);break}yield}while(b.y+b.h<b.floor){vy+=.8;b.y+=vy;yield}b.y=b.floor-b.h;b.air=false;G.shake=10;Snd.fx('boom');yield*wait(b,14)}},
+   // bamboo everywhere except one clear gap on the ninja's side
+   grove=function*(){const N=14,s=(b.x1-b.x0)/N,at=i=>b.x0+(i+1)*s,L=px()<cx(b)?[0,1,2,3,4]:[8,9,10,11,12],near=L.filter(i=>Math.abs(at(i)-px())<230),c=near.length?near:L,h=c[(Math.random()*c.length)|0],del=Math.round(58*(b.tempo||1));for(let i=0;i<N;i++)if(i!==h&&i!==h+1)column(b.x0+(i+.5)*s,del,{k:'bamboo',w:34});yield*wait(b,84)};
+   yield*wait(b,20);for(;;){const r=n++%4;look(b);
+   if(r===0){yield*tele(b,28);b.pose='roll';yield*roll(low(b)?3:2);b.pose='';yield*stunned(b,48)}
+   else if(r===1){yield*walkTo(b,120,4,80);yield*tele(b,18);const m=low(b)?4:3;for(let k=0;k<m;k++){look(b);b.arm=-2.1;yield*wait(b,k===m-1?20:12);b.arm=.8;for(let i=0;i<4;i++){b.x+=b.face*6;clampB(b);yield}slash(b,128,84);Snd.fx('heavy');if(k===m-1){G.shake=12;Snd.fx('boom');wave(b,b.face,6.5)}yield*wait(b,13)}b.arm=null;yield*wait(b,34)}
+   else if(r===2){yield*tele(b,20);yield*leap(b,(b.x0+b.x1)/2,17);G.shake=16;Snd.fx('boom');for(let k=0;k<(low(b)?2:1);k++)yield*grove();yield*wait(b,18)}
+   else{yield*tele(b,32);b.pose='roll';yield*bounce(low(b)?2:1);b.pose='';yield*stunned(b,52)}}},
  *crab(b){let d=-1,n=0;yield*wait(b,20);for(;;){const r=n++%3;
    for(let i=0;i<(low(b)?56:74);i++){b.vx=d*(low(b)?5:3.8);b.x+=b.vx;if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);d*=-1}if(i%(low(b)?16:24)===10){shot(cx(b)+(Math.random()-.5)*50,b.y,(Math.random()-.5)*3.4,-2.2-Math.random()*2,{k:'bubble',r:14,g:-.004,life:230});Snd.fx('coin')}yield}b.vx=0;
    if(r<2){yield*tele(b,24);b.arm=1;for(const s of[-1,1]){b.face=s;slash(b,86,62)}Snd.fx('clink');yield*wait(b,16);b.arm=0;yield*wait(b,30)}
