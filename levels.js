@@ -22,7 +22,7 @@ const WORLDS=[
   b.land(5,-2).on(2,'crow',{up:3});
   b.pit(7).plat(3,1,2).coins(3,3,2).land(11,1).on(3,'sign',{t:'In the air, hold down and strike to bounce off enemies and spikes.'}).on(8,'archer');
   b.gap(4).land(5,2).on(3,'foot').land(6,3).on(3,'sign',{t:'Leap between facing walls to climb. Press jump while touching one.'});
-  b.shaft(8).land(9).on(2,'shrine').on(6,'foot').coins(3,2,4);
+  b.shaft(8).land(9).on(2,'shrine').coins(3,2,4);
   b.gap(5).coins(0,3,5,1).plat(2,-1,1).land(6,3).on(3,'crow',{up:4});
   b.land(22,3).on(4,'foot').plat(3,2,3).plat(8,4,3).plat(13,6,4).on(15,'key',{up:6}).on(10,'crow',{up:8}).on(17,'archer').on(19,'sign',{t:'This door wants a key. Look up.'}).plat(6,8,3).on(7,'scroll',{up:8,id:0});
   b.gate('L').land(15).on(5,'foot').on(8,'foot').on(12,'chest',{g:'katana'});
@@ -31,7 +31,7 @@ const WORLDS=[
   b.pit(9).plat(2,1,1,'C').plat(6,2,1,'C').land(8).on(2,'foot').on(6,'crow',{up:3});
   b.gap(4).coins(0,3,4,1).land(17).on(4,'hop').on(9,'hop').on(14,'archer').plat(3,2,3).plat(7,4,3).plat(11,6,3).on(12,'door',{up:6});
   b.pit(8).plat(3,2,2).land(8).on(4,'hop').on(6,'crow',{up:4});b.mid();
-  b.gap(4).coins(0,3,4,1).land(13).on(5,'hop').on(9,'foot').plat(3,2,3).plat(7,4,3).coins(7,5,3);
+  b.gap(4).coins(0,3,4,1).land(13).on(9,'hop').on(11,'foot').plat(3,2,3).plat(7,4,3).coins(7,5,3);
   b.pit(9).plat(2,1,2).plat(6,2,1,'C').land(8,-2).on(5,'archer').on(3,'crow',{up:5});
   b.gap(4).plat(2,0,1,'C').land(5,-2).on(3,'foot');b.shaft(6,4).land(11).on(4,'foot').on(8,'archer').coins(3,2,4);
   b.gap(5).coins(0,3,5,1).land(7,5).on(4,'hop').land(9,3).on(3,'crow',{up:4}).on(6,'foot');
