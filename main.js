@@ -30,10 +30,10 @@ const use=n=>{cur=n;S=live(n)||fresh();title.p=null;try{localStorage.setItem('is
 // Bring the two copies together. Two different journeys in one slot are both kept: the older one moves to a free slot.
 let linked=false,linkDone;const linkWait=new Promise(q=>linkDone=q);
 // In the iPhone app the second copy lives in the phone's own settings store, which the system does not clear out
-const cap=window.PhoneSaves||null;
-const phoneDoc=k=>({get:async()=>{const v=await cap.get(k);return{exists:v!=null,data:()=>({save:v})}},set:o=>cap.set(k,o.save)});
-const hasCopy=()=>cap||window.claude&&claude.use;
-async function link(){try{if(!hasCopy())return;let docs;if(cap)docs=Array.from({length:SLOTS},(_,n)=>phoneDoc(SKEY(n)));else{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
+const phoneStore=window.PhoneSaves||null;
+const phoneDoc=k=>({get:async()=>{const v=await phoneStore.get(k);return{exists:v!=null,data:()=>({save:v})}},set:o=>phoneStore.set(k,o.save)});
+const hasCopy=()=>phoneStore||window.claude&&claude.use;
+async function link(){try{if(!hasCopy())return;let docs;if(phoneStore)docs=Array.from({length:SLOTS},(_,n)=>phoneDoc(SKEY(n)));else{const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
     docs=Array.from({length:SLOTS},(_,n)=>db.doc('data/users/'+id+'/save'+(n?n+1:'')))}
     const snaps=await Promise.all(docs.map(d=>d.get()));if(snaps.some(q=>q.metadata&&q.metadata.fromCache&&!q.exists))return;cloud=docs;
     const spare=[],atTitle=G.mode==='title',had=anySave();
