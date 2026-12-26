@@ -13,7 +13,7 @@ const TREE=[
  ['Shadow',[['parry','Parry',1,'Strike at the very moment a blow lands to turn it aside and stun the foe.'],['heart','Strong heart',1,'One more life lantern.'],['well','Deep well',2,'Three more points of spirit.'],['strike','Shadow strike',2,'Shadow step cuts every foe you pass through.']]]];
 const SKILLS=TREE.flatMap(b=>b[1].map(s=>s[0]));
 const GOODS=[ // id, name, text, cost, most you can hold
-  ['rice','Rice ball','Lights two lanterns when eaten.',30,3],['tal','Paper talisman','Saves you once when your last lantern goes out.',90,1],
+  ['rice','Rice ball','Lights three lanterns when eaten.',30,3],['tal','Paper talisman','When your last lantern goes out, it lights them all again. Works once.',90,1],
   ['armor','Lacquered armor','Every enemy hit hurts less, for good.',180,1],['cord','Silk cord','Spirit returns twice as fast, for good.',140,1],['bento','Bento box','Carry up to 5 rice balls.',110,1],
   ['magnet','Lodestone charm','Coins nearby fly to you.',100,1],['compass','Secret compass','Points to secrets you have not found.',150,1],['thorn','Thorn charm','Foes that bump into you get hurt too.',160,1],['oil','Lantern oil','One more life lantern, for good.',260,1]];
 const CHARMS=['bento','magnet','compass','thorn','oil'];

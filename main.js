@@ -239,7 +239,7 @@ function die(){if(G.dead)return;G.dead=80;S.deaths++;save();Snd.stop();Snd.fx('d
 function hurt(d,src,by){const P=G.P;if(P.inv>0||P.dash>0||G.dead||P.god||(P.calm>0&&src!=='hz'))return false;
   if(by&&sk('parry')&&G.swing&&G.swing.t<=5){P.inv=26;P.ki=Math.min(maxKi(),P.ki+1);G.stop=9;Snd.fx('gong');G.parts.push({x:P.x+13+P.face*22,y:P.y+22,vx:0,vy:0,l:14,ring:46,col:'#ffe28a'});pop(P.x+13,P.y-6,'Parry!','#ffe28a');if(by.foe){by.stun=75;by.st='';by.vx=P.face*5;by.shield=false;if(by.guard){by.guard=0;by.t=0}}else if('dead'in by||by.k)by.dead=1;return false}
 let n=d;if(src!=='hz'){if(S.armor)n--;if((G.w>3||S.plus)&&src!=='boss')n++}n=Math.max(1,n)+df().hurt;if(S.diff===0)n=Math.max(1,Math.ceil(n/2));P.took=(P.took||0)+n;P.hp-=n;P.inv=75;P.charge=0;P.draw=0;P.hook=null;G.stop=6;if(by&&by.foe&&ch('thorn'))hitFoe(by,2+G.w,{pierce:1});G.shake=Math.max(G.shake,9);Snd.fx('hurt');G.burst(P.x+13,P.y+25,10,'#ffcf5a');
-  if(P.hp<=0){if(P.bot){P.hp=S.max;return true}if(P.wind){P.wind=false;P.hp=4;P.inv=130;G.toast('Second wind!');Snd.fx('shrine')}else if(S.tal){S.tal=0;save();P.hp=Math.ceil(S.max/2);P.inv=130;G.toast('The talisman burns away and saves you.');Snd.fx('shrine')}else die()}return true}
+  if(P.hp<=0){if(P.bot){P.hp=S.max;return true}if(P.wind){P.wind=false;P.hp=4;P.inv=130;G.toast('Second wind!');Snd.fx('shrine')}else if(S.tal){S.tal=0;save();P.hp=S.max;P.inv=130;G.toast('The talisman burns away and lights every lantern.');Snd.fx('shrine')}else die()}return true}
 const knock=x=>{const P=G.P;P.vx=(P.x+13<x?-1:1)*7;P.vy=-7;P.lock=10;P.boost=10;P.ground=false;P.ride=null};
 function pop(x,y,s,col='#fff'){G.pops.push({x,y,s,col,l:38})}
 
@@ -297,7 +297,7 @@ function update(){G.t++;const P=G.P,L=G.L;if(G.name>0)G.name--;if(G.msg&&--G.msg
   if(pr.bow&&!P.bowCd&&has('bow')){if(P.ki<1)Snd.fx('no');else P.draw=1}
   if(P.draw){const held=K.l||K.r||K.u||K.d||(Touch.on?Touch.aim||Touch.vec:G.padVec);if(held)P.aimT=G.t;const A=!held&&P.draw>1&&G.t-(P.aimT||-99)<9?P.bowA:aimAng(P);P.bowA=A;if(Math.abs(Math.cos(A))>.2)P.face=Math.cos(A)>0?1:-1;if(K.bow){P.draw++;if(P.draw===38&&sk('charge')){Snd.fx('tele');G.dust(P.x+13,P.y+20,8,'#ffe28a')}}else{const f=P.draw>=38&&sk('charge');P.draw=0;shootBow(f)}}if(pr.hook&&!has('hook'))0;if(pr.hook&&has('hook')&&!P.hook&&P.ev!=='hook')Snd.fx('no');
   if(!has('dash')&&G.t%12===0&&!G.msg){const y=Math.floor((P.y+30)/T),x=Math.floor((P.x+(P.face>0?P.w+10:-10))/T);if(tile(L,x,y)==='S')G.toast('A spirit wall. Only a shadow step passes through, and that is hidden in Ember Foundry.',120)}
-  if(pr.rice&&S.rice>0&&P.hp<S.max){S.rice--;P.hp=Math.min(S.max,P.hp+4);Snd.fx('shrine');pop(P.x+13,P.y,'+2 lanterns','#ffcf5a');save();padLayout()}
+  if(pr.rice&&S.rice>0&&P.hp<S.max){S.rice--;P.hp=Math.min(S.max,P.hp+6);Snd.fx('shrine');pop(P.x+13,P.y,'+3 lanterns','#ffcf5a');save();padLayout()}
   if(Touch.on&&G.t%6===0){Touch.ready('hook',has('hook')&&!!findRing(L,P));Touch.ready('atk',P.charge>=chgN());Touch.ready('rice',P.hp<=4)}
   G.upP=pr.u;for(const k in pr)delete pr[k];
   const s=G.swing;if(s){s.t++;if(s.t>2&&s.t<s.n-2){const R=swingBox(),d=dmgBase()*(s.heavy?2.2:s.fin?1.7:s.dir===3?1.2:1),o={sword:1,heavy:s.heavy,pogo:s.dir===2};let bounce=false;
