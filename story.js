@@ -58,6 +58,20 @@ const GUIDES=[
  [0,261,'nao',['You beat Goro? Then you are ready for lessons. I am Nao, and I teach at the Dojo.','Beating foes fills the bar under your lanterns. Fill it and you earn a skill point.','Spend your points at the Dojo, on the map beside Town. When the button turns gold, come and see me!'],['Any skill points to spend? The Dojo button on the map turns gold when you have some.','Try the parry. It is my favorite. It is also very hard.']],
  [6,180,'gen',['Ha! An odachi! Every sword needs its own upgrades, so bring this one to the forge too.','You can switch swords there as well. Town, then Blacksmith, then Carry.'],['Heavy cuts, heavy sword, heavy bill. Come and see me in Town.','It is cold up here. I miss my forge.']]];
 
+// Advice after three falls to the same foe. m: the guardian in the middle of a land, b: the boss at its end
+const TIPS={
+ m0:'Trouble with Goro? He stabs, throws, then leaps. He rests after the leap, so strike then.',b0:'Jump over Tusk when he charges. He hits the wall and sits down dizzy. Strike then!',
+ m1:'Bo is dizzy after every roll. Strike then, and back away before he gets up.',b1:'Lady Magpie falls if three arrows hit her while she flies. Then run in with your sword.',
+ m2:'The crab is worn out after his big leap. Jump the waves, then strike.',b2:'When Whisker sits up high, hit him with an arrow. He falls down stunned.',
+ m3:'Daruma wobbles after his last hop and after rolling. Wait for the wobble, then strike.',b3:'Bedrock is slow. Break his shell with your sword, then hit the core. Jump every wave.',
+ m4:'The ram charges in a straight line. Jump him, let him hit the wall, then strike.',b4:'When Rumble fills the room with lightning, look for the gap between the bolts and stand in it.',
+ m5:'The Kiln Lizard breathes only in front of him. Get behind him and cut.',b5:'Shadow step straight through Cinder\'s fire walls. Never back away from them.',
+ m6:'When the ronin shines, stop hitting him. Wait until the light goes out.',b6:'Yukari\'s ice shell needs a heavy cut. Hold attack, then let go. She is stunned after it breaks.',
+ m7:'Your shadow rests after every combo. Dodge the last cut, then answer.',b7:'Tetsu\'s shield needs three heavy cuts. Hold attack, let go, and do it again. Then he is wide open.',
+ b8:'Tusk is faster up here. Jump the charge, and stay clear of the falling rocks while he is dizzy.',b9:'Rumble floats low after his ring of sparks. Save your strength for that moment.',
+ b10:'Step through Cinder\'s fire, and stay out of the space beside her when she lands.',b11:'Break the ice shell with a heavy cut. When there are three foxes, watch for the one that falls.',
+ b12:'After every storm the Emperor is out of breath. Swords bite deepest then! From far away, use charged arrows.'};
+
 const ISLE=[['#6cbf4b','#8f5236','pine'],['#8ccf3f','#765b34','bamboo'],['#e0b15e','#6e3f2b','mast'],['#d9c08a','#5f5254','stone'],['#ffffff','#7c86c2','sakura'],['#e06a3c','#46293a','chimney'],['#eef6ff','#495892','snow'],['#c9a24a','#371c32','palace']],KCOL=['#e8482f','#d6336c','#1f6fb2','#2a8f83','#f2a541','#ffd23f','#ff8fa8','#ffcf5a'];
 const isleArt=(c,i,x,y,s,chain,t)=>{const[a,b,k]=ISLE[i];c.save();c.translate(x,y+Math.sin(t*.03+i)*4);c.scale(s,s);path(c,b,q=>{q.moveTo(-44,2);q.quadraticCurveTo(-34,30,-12,40);q.quadraticCurveTo(-2,72,8,42);q.quadraticCurveTo(38,30,44,2);q.closePath()},INK,2.8);path(c,a,q=>q.ellipse(0,2,46,13,0,0,TAU),INK,2.8);for(const q of[-20,16])tree(c,k,q,4,.42,rng(i*9+q+40),{top2:b});if(chain>0){c.globalAlpha=chain;for(let j=0;j<9;j++)path(c,null,oval(-2+(j%2)*3,44+j*17,j%2?4:7,10),'#5b6184',4.5)}c.restore()};
 const cap=(c,s,x,y,z,col='#fff',f='"Potta One","Zen Maru Gothic",sans-serif',w=7)=>{c.font=`${f[0]==='"'?400:700} ${z}px ${f}`;c.textAlign='center';c.lineJoin='round';c.strokeStyle=INK;c.lineWidth=w;c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)};

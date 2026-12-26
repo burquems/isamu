@@ -27,10 +27,18 @@ const Touch=(()=>{
     else if(fingers.has(e.pointerId)){const o=fingers.get(e.pointerId),k=find(e.clientX,e.clientY,2);if(k&&k!==o){fingers.set(e.pointerId,k);if(o)up(o);down(k)}}});
   const end=e=>{if(aimF&&e.pointerId===aimF.id)aimF=null;if(stick&&e.pointerId===stick.id){stick=null;dirs(0,0);place(home.x,home.y,0,0)}else if(fingers.has(e.pointerId)){const k=fingers.get(e.pointerId);fingers.delete(e.pointerId);if(k)up(k)}};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);
-  for(const n of['gesturestart','contextmenu'])document.addEventListener(n,e=>{if(n!=='contextmenu'||active)e.preventDefault()});
-  document.addEventListener('touchmove',e=>{if(el.classList.contains('on'))e.preventDefault()},{passive:false});
+  document.addEventListener('contextmenu',e=>{if(active)e.preventDefault()});
+  // Hold the page still. Phones like to zoom on a double tap, a pinch, or a stray finger while a controller is in use
+  let modeNow=()=>'',onSlip=()=>{};const NO={passive:false},menu=t=>t&&t.closest&&t.closest('button,input,textarea,label,a'),meta=document.querySelector('meta[name=viewport]'),VP=meta&&meta.content;
+  for(const n of['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(n,e=>e.preventDefault(),NO);
+  document.addEventListener('touchstart',e=>{if(e.touches.length>1||modeNow()==='play'&&!menu(e.target))if(e.cancelable)e.preventDefault()},NO);
+  document.addEventListener('touchmove',e=>{const u=document.getElementById('ui'),inMenu=u.classList.contains('on')&&u.contains(e.target)&&u.scrollHeight>u.clientHeight+1;if((e.touches.length>1||!inMenu)&&e.cancelable)e.preventDefault()},NO);
+  let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now(),quick=n-lastTap<350;lastTap=n;if(quick&&!menu(e.target)&&!document.getElementById('ui').contains(e.target)&&e.cancelable)e.preventDefault()},NO);
+  // If the view still slips, stop the game so nobody is hurt, and put the view back
+  let fixing=0;const slip=()=>{const v=window.visualViewport,z=v&&v.scale>1.02,off=(scrollX||scrollY||v&&(v.offsetLeft>1||v.offsetTop>1));if(!z&&!off||/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))return;if(z)onSlip();scrollTo(0,0);if(z&&meta&&!fixing){fixing=1;meta.content='width=device-width,initial-scale=1.0001,minimum-scale=1,maximum-scale=1,user-scalable=no';setTimeout(()=>{meta.content=VP;scrollTo(0,0);fixing=0},120)}};
+  if(window.visualViewport)for(const n of['resize','scroll'])visualViewport.addEventListener(n,slip);addEventListener('scroll',slip);
   const SAY=[[/Move with the arrows or A and D\. Jump with Space or Z\. Hold it to jump higher\./,'Slide your thumb on the stick to move. Tap the arrow to jump, and hold it to jump higher.'],[/Strike with J or X\. Hold up/,'Tap the sword to strike. Push the stick up'],[/hold down and strike/,'pull the stick down and strike'],[/Hold K or C, aim with the arrow keys, and let go to shoot\./,'Hold the bow button, drag to aim, and let go to shoot.'],[/hold down and strike to hit/,'pull the stick down and strike to hit'],[/Press L or V/,'Tap the hook'],[/press L or V/,'tap the hook'],[/Then press again/,'Then tap again'],[/Press Shift/,'Tap the shadow'],[/Press jump/,'Tap jump'],[/Hold attack/g,'Hold the sword button']];
-  return{get aim(){return aim},get vec(){return vec},clearAim(){if(!aimF)aim=null},get on(){return active},set on(v){active=v},pref,bind(f){press=f},layout,
+  return{get aim(){return aim},get vec(){return vec},clearAim(){if(!aimF)aim=null},get on(){return active},set on(v){active=v},pref,bind(f){press=f},guard(m,f){modeNow=m;onSlip=f},layout,
     show(v){el.classList.toggle('on',v);if(!v){stick=null;aimF=null;aim=null;vec=null;fingers.clear();for(const k in btn)btn[k].b.classList.remove('hit')}},
     ready(k,v){btn[k].b.classList.toggle('ready',v)},
     say:s=>active?SAY.reduce((a,[x,y])=>a.replace(x,y),s):s,

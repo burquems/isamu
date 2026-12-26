@@ -44,7 +44,7 @@ const LETTERS=[
  'The chains are heaviest near the top. So am I, these days. Keep climbing. You always were better at that than at sweeping.',
  'The last stair opens onto the roof. I have loosened what I could. Finish it, and then come and find me. I will put the kettle on.'];
 // Rematches start angry (ex). The rooftop Emperor has a storm of his own (final).
-const TBOSS=[{k:'boar',w:120,h:100,hp:260,ex:1},{k:'drum',w:64,h:100,hp:300,fly:1,ex:1},{k:'forge',w:60,h:126,hp:350,ex:1},{k:'fox',w:44,h:96,hp:390,ex:1},{k:'emperor',w:52,h:128,hp:680,final:1}];
+const TBOSS=[{k:'boar',w:120,h:100,hp:260,ex:1},{k:'drum',w:64,h:100,hp:300,fly:1,ex:1},{k:'forge',w:60,h:126,hp:350,ex:1},{k:'fox',w:44,h:96,hp:390,ex:1},{k:'emperor',w:52,h:128,hp:850,final:1}];
 BSPEC[7]={k:'tetsu',w:62,h:122,hp:300,shield:3};
 BAI.tetsu=function*(b){let n=0;yield*wait(b,30);for(;;){const r=n++%4;look(b);
    if(b.broke){b.broke=0;G.shake=16;yield*stunned(b,110);b.arm=null;continue}
@@ -65,7 +65,9 @@ BAI.emperor=function*(b){if(!b.final){yield*addStorm(b);return}const base=addSto
    b.arm=null;const mid=(b.x0+b.x1)/2,r=turn++%3;
    if(r===0){yield*leap(b,mid,17);b.arm=-1.6;G.toast('The storm sweeps in. Keep moving!',110);Snd.fx('gong');const N=11,s=(b.x1-b.x0)/N,d=px()<mid?1:-1;for(let k=0;k<2;k++){for(let i=0;i<N;i++){const q=(d>0)===(k===0)?i:N-1-i;column(b.x0+(q+.5)*s,34,{k:'gust',w:s-4,on:14});yield*wait(b,9)}yield*wait(b,30)}b.arm=null}
    else if(r===1){for(let k=0;k<(b.enr?4:3);k++){look(b);const d=b.face;yield*tele(b,14);Snd.fx('dash');for(let i=0;i<30;i++){b.x+=d*17;if(i%3===0)G.ghost(b);if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);break}yield}look(b);b.arm=.7;slash(b,130,105,3);Snd.fx('heavy');yield*wait(b,14);b.arm=null}yield*wait(b,30)}
-   else{yield*leap(b,mid,17);yield*tele(b,24);for(let k=0;k<(b.enr?5:4);k++){for(let i=0;i<10;i++){const a=i/10*TAU+k*.31;shot(cx(b),b.y+50,Math.cos(a)*4.6,Math.sin(a)*4.6,{k:'orb',life:200})}Snd.fx('zap');yield*wait(b,26)}yield*wait(b,56)}}};
+   else{yield*leap(b,mid,17);yield*tele(b,24);for(let k=0;k<(b.enr?5:4);k++){for(let i=0;i<10;i++){const a=i/10*TAU+k*.31;shot(cx(b),b.y+50,Math.cos(a)*4.6,Math.sin(a)*4.6,{k:'orb',life:200})}Snd.fx('zap');yield*wait(b,26)}yield*wait(b,30)}
+   // the storm costs him his breath: the best moment to close in with a sword
+   if(turn<3)G.toast('He is out of breath. Strike now!',90);Snd.fx('get');yield*stunned(b,b.enr?84:100)}};
 
 function drawTower(c,W,ox,oy,VW,VH,t){const p=W.pal,a=mixc(p.dirt2,'#241c44',.4),b=mixc(p.dirt,'#2c2450',.35);c.fillStyle=a;c.fillRect(0,0,VW,VH);
   const px=ox*.55,py=oy*.55,w=430,h=400;for(let j=Math.floor(py/h)-1;j*h<py+VH+h;j++)for(let i=Math.floor(px/w)-1;i*w<px+VW+w;i++){const x=i*w-px+w/2+(j%2?w/2:0),y=j*h-py+h/2;c.save();c.beginPath();c.arc(x,y,104,0,TAU);c.clip();const g=c.createLinearGradient(0,y-104,0,y+104);g.addColorStop(0,p.sky[0]);g.addColorStop(1,p.sky[1]);c.fillStyle=g;c.fillRect(x-110,y-110,220,220);cloud(c,x-150+((t*.2+i*90+j*140)%320),y+44,.75,'#ffffff',mixc(p.sky[0],'#ffffff',.5));cloud(c,x-170+((t*.13+i*150+j*60)%360),y-22,.5,'#ffffff');c.restore();
