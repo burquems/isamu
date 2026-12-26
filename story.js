@@ -65,7 +65,7 @@ const TIPS={
  m2:'The crab is worn out after his big leap. Jump the waves, then strike.',b2:'When Whisker sits up high, hit him with an arrow. He falls down stunned.',
  m3:'Daruma wobbles after his last hop and after rolling. Wait for the wobble, then strike.',b3:'Bedrock is slow. Break his shell with your sword, then hit the core. Jump every wave.',
  m4:'The ram charges in a straight line. Jump him, let him hit the wall, then strike.',b4:'When Rumble fills the room with lightning, look for the gap between the bolts and stand in it.',
- m5:'The Kiln Lizard turns to burn you, so hop over him each time. After his last charge he is dizzy. Strike then!',b5:'Shadow step straight through Cinder\'s fire walls. Never back away from them.',
+ m5:'The Kiln Lizard turns to burn you, so hop over him each time. Shadow step through his fire walls, and strike when he is dizzy after his last charge!',b5:'Shadow step straight through Cinder\'s fire walls. Never back away from them.',
  m6:'When the ronin shines, stop hitting him. Wait until the light goes out.',b6:'Yukari\'s ice shell needs a heavy cut. Hold attack, then let go. She is stunned after it breaks.',
  m7:'Your shadow rests after every combo. Dodge the last cut, then answer.',b7:'Tetsu\'s shield needs three heavy cuts. Hold attack, let go, and do it again. Then he is wide open.',
  b8:'Tusk is faster up here. Jump the charge, and stay clear of the falling rocks while he is dizzy.',b9:'Rumble floats low after his ring of sparks. Save your strength for that moment.',
