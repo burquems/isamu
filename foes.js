@@ -17,7 +17,7 @@ function drawEnemy2(c,e,t){const air=!e.ground;
 const MSPEC=[
  {k:'goro',name:'Two-Spear Goro',sub:'He never lets go of either',w:44,h:104,hp:30},{k:'panda',name:'Master Bo',sub:'Do not touch his bamboo',w:84,h:104,hp:54},
  {k:'crab',name:'Iron Claw',sub:'Terror of the lower docks',w:110,h:70,hp:46},{k:'daruma',name:'Big Daruma',sub:'Knock him down. He gets back up',w:92,h:92,hp:54},
- {k:'ram',name:'Thunderfleece',sub:'The cloud with horns',w:96,h:86,hp:58},{k:'sala',name:'Kiln Lizard',sub:'It sleeps in the hottest fire',w:130,h:66,hp:58},
+ {k:'ram',name:'Thunderfleece',sub:'The cloud with horns',w:96,h:86,hp:58},{k:'sala',name:'Kiln Lizard',sub:'It sleeps in the hottest fire',w:130,h:66,hp:78},
  {k:'ronin',name:'The Frost Ronin',sub:'Strike his guard and he answers',w:42,h:104,hp:88},{k:'shade',name:'Shadow of Isamu',sub:'It learned everything you know',w:28,h:58,hp:150}];
 const MREW=i=>[30+i*12,40+i*16];
 const breath=(b,x,w,on,o={})=>G.haz.push({k:'breath',x,w,y0:b.floor-62,y1:b.floor-4,del:0,on,t:0,dmg:2,face:b.face,...o});
@@ -47,10 +47,16 @@ Object.assign(BAI,{
    if(r===0){yield*tele(b,28);b.pose='charge';for(let k=0;k<(low(b)?2:1);k++){look(b);while(true){b.x+=b.face*(low(b)?12:10);if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);break}yield}G.shake=12;Snd.fx('boom');yield*wait(b,10)}b.pose='';yield*stunned(b,56)}
    else if(r===1){yield*tele(b,16);for(let k=0;k<(low(b)?6:4);k++){column(px(),32,{k:'bolt',w:46});yield*wait(b,27)}yield*wait(b,40)}
    else for(let k=0;k<2;k++){yield*tele(b,14);yield*leap(b,px(),19);G.shake=10;Snd.fx('zap');for(const q of[-2,-1,1,2])shot(cx(b),b.floor-40,q*2.6,-3.4+Math.abs(q)*.7,{k:'spark',g:.05});yield*wait(b,k?54:16)}}},
- *sala(b){let n=0;yield*wait(b,20);for(;;){const r=n++%3;look(b);
-   if(r===0){yield*walkTo(b,230,3.4,70);yield*tele(b,30);b.pose='breath';const f=b.face;for(let i=0;i<(low(b)?70:50);i++){if(i%8===0){breath(b,cx(b)+f*(b.w/2+115),210,9);if(i%16===0)Snd.fx('swing')}if(low(b)){b.x+=f*1.6;clampB(b)}yield}b.pose='';yield*wait(b,50)}
-   else if(r===1){yield*tele(b,24);for(let i=0;i<(low(b)?9:6);i++){shot(cx(b)-b.face*30,b.y+6,(px()-cx(b))/70+(i-3)*1.5,-9.5,{k:'ember',g:.27,r:11});Snd.fx('swing');yield*wait(b,7)}yield*wait(b,56)}
-   else{yield*tele(b,22);const s=b.face;while(true){b.x+=s*(low(b)?11:9);if(G.t%5===0)shot(cx(b)-s*50,b.floor-10,0,0,{k:'flame',r:13,life:60,pierce:1});if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);break}yield}G.shake=10;Snd.fx('boom');yield*stunned(b,54)}}},
+ *sala(b){let n=0;const flameOn=function*(len){b.pose='breath';const f=b.face;for(let i=0;i<len;i++){if(i%8===0){breath(b,cx(b)+f*(b.w/2+115),210,9);if(i%16===0)Snd.fx('swing')}if(low(b)){b.x+=f*1.6;clampB(b)}yield}b.pose=''},
+   // the floor boils in every other strip, then in the strips between
+   boil=function*(k){const N=8,s=(b.x1-b.x0)/N;for(let q=0;q<k;q++){for(let i=0;i<N;i++)if((i+q+n)%2)column(b.x0+(i+.5)*s,Math.round(44*(b.tempo||1)),{k:'geyser',w:s-22});yield*wait(b,58)}};
+   yield*wait(b,20);for(;;){const r=n++%4;b.nth=n;look(b);
+   // breath, then a quick turn to catch anyone hiding behind him
+   if(r===0){yield*walkTo(b,230,4,70);const m=low(b)?3:2;for(let k=0;k<m;k++){look(b);yield*tele(b,k?22:28);yield*flameOn(low(b)?46:42);yield*wait(b,8)}yield*wait(b,34)}
+   else if(r===1){yield*tele(b,24);for(let i=0;i<(low(b)?9:6);i++){shot(cx(b)-b.face*30,b.y+6,(px()-cx(b))/70+(i-3)*1.5,-9.5,{k:'ember',g:.27,r:11});Snd.fx('swing');yield*wait(b,7)}yield*wait(b,40);yield*boil(low(b)?3:2);yield*wait(b,20)}
+   else if(r===2){const m=low(b)?3:2;for(let k=0;k<m;k++){look(b);yield*tele(b,k?20:22);const s=b.face;while(true){b.x+=s*(low(b)?11:9.6);if(G.t%5===0)shot(cx(b)-s*50,b.floor-10,0,0,{k:'flame',r:13,life:34,pierce:1});if(b.x<=b.x0||b.x+b.w>=b.x1){clampB(b);break}yield}G.shake=10;Snd.fx('boom');yield*wait(b,8)}yield*stunned(b,52)}
+   // pounce: fire runs along the floor both ways
+   else{for(let k=0;k<(low(b)?3:2);k++){look(b);yield*tele(b,20);yield*leap(b,px(),16);G.shake=14;Snd.fx('boom');for(const d of[-1,1])wave(b,d,6.8,{k:'flame'});yield*wait(b,28)}yield*wait(b,30)}}},
  *ronin(b){let n=0;const cut=function*(m){for(let k=0;k<m;k++){look(b);b.arm=-2.3;yield*wait(b,8);b.arm=.7;for(let i=0;i<9;i++){b.x+=b.face*14;clampB(b);if(i%3===0)G.ghost(b);yield}slash(b,112,86,3);Snd.fx('heavy');yield*wait(b,13)}b.arm=null};
    yield*wait(b,20);for(;;){const r=n++%4;look(b);
    if(r===0){yield*walkTo(b,170,4.6,60);yield*tele(b,18);yield*cut(low(b)?4:3);yield*wait(b,46)}
