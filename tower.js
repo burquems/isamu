@@ -44,7 +44,7 @@ const LETTERS=[
  'The chains are heaviest near the top. So am I, these days. Keep climbing. You always were better at that than at sweeping.',
  'The last stair opens onto the roof. I have loosened what I could. Finish it, and then come and find me. I will put the kettle on.'];
 // Rematches start angry (ex). The rooftop Emperor has a storm of his own (final).
-const TBOSS=[{k:'boar',w:120,h:100,hp:260,ex:1},{k:'drum',w:64,h:100,hp:300,fly:1,ex:1},{k:'forge',w:60,h:126,hp:350,ex:1},{k:'fox',w:44,h:96,hp:390,ex:1},{k:'emperor',w:52,h:128,hp:850,final:1}];
+const TBOSS=[{k:'boar',w:120,h:100,hp:260,ex:1},{k:'drum',w:64,h:100,hp:300,fly:1,ex:1},{k:'forge',w:60,h:126,hp:350,ex:1},{k:'fox',w:44,h:96,hp:390,ex:1},{k:'emperor',w:52,h:128,hp:720,final:1}];
 BSPEC[7]={k:'tetsu',w:62,h:122,hp:300,shield:3};
 BAI.tetsu=function*(b){let n=0;yield*wait(b,30);for(;;){const r=n++%4;look(b);
    if(b.broke){b.broke=0;G.shake=16;yield*stunned(b,110);b.arm=null;continue}
